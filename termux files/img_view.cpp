@@ -1,7 +1,8 @@
-// C++ program for the above approach
+// C++ program for the aimg vieww (termux)
 #include <iostream>
 #include <filesystem>
 #include <opencv2/opencv.hpp>
+
 using namespace cv;
 using namespace std;
 namespace fs = std::filesystem;
@@ -20,18 +21,14 @@ void pathValidationCheck(string path){
     }
 }
 // Driver code
-void img_read(string input_path,string output_path)
+int img_read(string input_path,string output_path)
 {
     // Read the image file as
-    // imread("default.jpg");
-    string img_loc,
-    img_loc=input_path;
+    string img_loc = input_path;
     pathValidationCheck(output_path);
     pathValidationCheck(input_path);
-    pathValidationCheck("/data/data/com.termux/files/home/storage");
 
-    Mat image = imread(img_loc,	
-                       IMREAD_GRAYSCALE);
+    Mat image = imread(img_loc,	IMREAD_COLOR);
 
     // Error Handling
     if (image.empty()) {
@@ -56,4 +53,5 @@ void img_read(string input_path,string output_path)
     // Wait for any keystroke
     waitKey(0);
     cout<<"Image read"<<endl;
+    return 0;
 }
